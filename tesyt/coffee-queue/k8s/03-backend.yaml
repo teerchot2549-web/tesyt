@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: backend
-          image: DOCKERHUB_USER/coffee-backend:APP_VERSION
+          image: teerchotpana/coffee-backend:1.0.0
           ports:
             - containerPort: 3000
           envFrom:

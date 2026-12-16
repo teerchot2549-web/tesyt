@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: DOCKERHUB_USER/coffee-frontend:APP_VERSION
+          image: teerchotpana/coffee-frontend:1.0.0
           ports:
             - containerPort: 80
           resources:
