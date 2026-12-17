@@ -9,6 +9,7 @@ services:
 
   backend:                  # Container 2: Node.js API
     build: ./backend
+    scale: 3
     environment:
       PGHOST: db            # ชื่อ service ของ Database
       PGUSER: coffee
