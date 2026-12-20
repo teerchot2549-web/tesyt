@@ -1,12 +1,11 @@
 # Database: PostgreSQL 1 ตัว แบบ StatefulSet เก็บข้อมูลใน PVC (ดิสก์ถาวร)
-# ลบ pod แล้ว Kubernetes สร้างใหม่และต่อดิสก์เดิม ข้อมูลจึงไม่หาย
 apiVersion: v1
 kind: Service
 metadata:
   name: postgres
   namespace: coffee-queue
 spec:
-  type: ClusterIP           # ใช้ได้เฉพาะในระบบ ไม่เปิดออกข้างนอก
+  type: ClusterIP
   selector:
     app: postgres
   ports:
@@ -28,6 +27,12 @@ spec:
       labels:
         app: postgres
     spec:
+      securityContext:
+        runAsUser: 999
+        runAsGroup: 999
+        fsGroup: 999
+        appArmorProfile:
+          type: Unconfined
       containers:
         - name: postgres
           image: postgres:16
@@ -45,7 +50,7 @@ spec:
           readinessProbe:
             exec:
               command: ["pg_isready", "-U", "coffee"]
-            initialDelaySeconds: 5
+            initialDelaySeconds: 10
             periodSeconds: 5
           resources:
             requests: { cpu: 100m, memory: 128Mi }
@@ -58,7 +63,7 @@ spec:
         name: data
       spec:
         accessModes: ["ReadWriteOnce"]
-        storageClassName: local-path   # storage ที่มากับ k3s
+        storageClassName: local-path
         resources:
           requests:
             storage: 1Gi
