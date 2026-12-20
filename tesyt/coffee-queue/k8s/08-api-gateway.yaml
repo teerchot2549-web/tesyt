@@ -1,0 +1,19 @@
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: api-rate-limit
+  namespace: coffee-queue
+spec:
+  rateLimit:
+    average: 10
+    burst: 20
+---
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: api-gateway-headers
+  namespace: coffee-queue
+spec:
+  headers:
+    customResponseHeaders:
+      X-API-Gateway: "traefik-k3s"

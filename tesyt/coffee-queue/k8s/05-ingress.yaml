@@ -6,6 +6,8 @@ kind: Ingress
 metadata:
   name: coffee-ingress
   namespace: coffee-queue
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: coffee-queue-api-rate-limit@kubernetescrd,coffee-queue-api-gateway-headers@kubernetescrd
 spec:
   ingressClassName: traefik
   rules:
