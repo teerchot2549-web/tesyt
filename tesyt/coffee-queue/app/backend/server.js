@@ -9,6 +9,7 @@ const generatePayload = require('promptpay-qr');
 
 const app = express();
 const db = new Pool();
+db.on('error', (e) => console.error('db connection error:', e.message));
 const PIN = process.env.STAFF_PIN || '1234';
 const STATUSES = ['waiting', 'making', 'ready', 'done'];   // รอคิว -> กำลังทำ -> พร้อมรับ -> รับแล้ว
 const MAX_QTY = 20;
